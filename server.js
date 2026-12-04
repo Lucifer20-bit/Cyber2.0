@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const crypto = require("node:crypto");
@@ -15,6 +14,7 @@ const APP_ORIGIN = process.env.APP_ORIGIN;
 const PUBLIC_DIR = path.join(__dirname, "public");
 const DATA_DIR = path.join(__dirname, "data");
 const ADMIN_FILE = path.join(DATA_DIR, "admin.json");
+const DEMO_REQUESTS_FILE = path.join(DATA_DIR, "demo-requests.jsonl");
 const sessions = new Map();
 const loginAttempts = new Map();
 const WAITING_TTL_MS = 10 * 60 * 1000;
@@ -69,6 +69,7 @@ app.use(helmet({
             ...helmet.contentSecurityPolicy.getDefaultDirectives(),
             "connect-src": ["'self'", "stun:"],
             "media-src": ["'self'", "blob:"],
+            "img-src": ["'self'", "data:", "https://images.unsplash.com"],
             "frame-ancestors": ["'none'"]
         }
     },
@@ -153,7 +154,8 @@ function endSession(item) {
     item.monitorCandidates = [];
 }
 
-app.get("/", (req, res) => res.sendFile(path.join(PUBLIC_DIR, "index.html")));
+app.get("/", (req, res) => res.sendFile(path.join(PUBLIC_DIR, "landing.html")));
+app.get("/dashboard", (req, res) => res.sendFile(path.join(PUBLIC_DIR, "index.html")));
 app.get("/join/:token", (req, res) => {
     res.set("Cache-Control", "no-store");
     res.sendFile(path.join(PUBLIC_DIR, "join.html"));
@@ -346,6 +348,32 @@ app.post("/api/signal/:token/stop", (req, res) => {
     const item = findByToken(req.params.token);
     if (item) endSession(item);
     res.status(204).end();
+});
+
+app.post("/api/demo-request", (req, res) => {
+    const { email, organization, useCase } = req.body || {};
+    const cleanEmail = typeof email === "string" ? email.trim().toLowerCase().slice(0, 254) : "";
+    const cleanOrganization = typeof organization === "string" ? organization.trim().slice(0, 120) : "";
+    const cleanUseCase = typeof useCase === "string" ? useCase.trim().slice(0, 80) : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        return res.status(400).json({ error: "Enter a valid work email address." });
+    }
+    if (cleanOrganization.length < 2) {
+        return res.status(400).json({ error: "Enter your organization or team name." });
+    }
+    if (!cleanUseCase) {
+        return res.status(400).json({ error: "Select how you would use SmartView." });
+    }
+    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+    const request = {
+        id: crypto.randomUUID(),
+        email: cleanEmail,
+        organization: cleanOrganization,
+        useCase: cleanUseCase,
+        createdAt: new Date().toISOString()
+    };
+    fs.appendFileSync(DEMO_REQUESTS_FILE, JSON.stringify(request) + "\n", { mode: 0o600 });
+    res.status(201).json({ ok: true, reference: request.id });
 });
 
 app.use((error, _req, res, _next) => {
