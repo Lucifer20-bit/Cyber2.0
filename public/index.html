@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07101d">
   <title>SmartView — Security operations</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/dashboard.js" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261204">
+  <script src="/dashboard.js?v=20261204" defer></script>
 </head>
 <body class="dashboard-page">
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <main class="shell">
     <header class="topbar">
       <a class="brand" href="/" aria-label="SmartView home"><span class="brand-mark">S</span><span>Smart<span class="brand-light">View</span></span></a>
-      <div class="topbar-right"><span class="secure-pill"><i></i> Secure workspace</span><button id="logout" class="text-button hidden" type="button">Sign out</button></div>
+      <div class="topbar-right"><span class="secure-pill"><i></i> Secure workspace</span><button id="logout" class="text-button" type="button">Sign out</button></div>
     </header>
 
     <section id="auth-view" class="auth-layout hidden" aria-labelledby="auth-title">
@@ -37,11 +37,28 @@
     </section>
 
     <section id="app-view" class="hidden" aria-label="Security dashboard">
+      <aside class="sidebar">
+        <div class="sidebar-brand"><a class="brand" href="/"><span class="brand-mark">S</span><span>Smart<span class="brand-light">View</span></span></a></div>
+        <nav class="side-nav" aria-label="Primary">
+          <a class="nav-item active" href="#"><span class="nav-icon">▦</span><span class="nav-label">Overview</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">⌁</span><span class="nav-label">Devices<small>Connected screens</small></span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">◉</span><span class="nav-label">Sessions<small>Active &amp; pending</small></span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">▣</span><span class="nav-label">Recordings<small>Disabled · privacy mode</small></span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">⌾</span><span class="nav-label">Connected support<small>Operators &amp; clients</small></span></a>
+        </nav>
+        <div class="side-bottom">
+          <a class="nav-item" href="#"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">◎</span><span class="nav-label">Account</span></a>
+        </div>
+      </aside>
+      <div class="app-main">
+      <header class="main-header"><div class="topbar-right"><span class="secure-pill"><i></i> Secure workspace</span><button id="logout" class="text-button" type="button">Sign out</button></div></header>
       <div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span> SECURITY OPERATIONS</p><h1>Good day. <span class="heading-muted">Your workspace is ready.</span></h1></div><div class="live-indicator"><i></i> SYSTEM OPERATIONAL</div></div>
       <div class="summary-grid">
         <article class="summary-card"><div class="summary-top"><span>Active sessions</span><span class="summary-icon blue">◉</span></div><div class="summary-value" id="active-count">0</div><div class="summary-note"><span class="accent-text">Live</span> consent-based connections</div></article>
         <article class="summary-card"><div class="summary-top"><span>Devices online</span><span class="summary-icon green">⌁</span></div><div class="summary-value" id="device-count">0</div><div class="summary-note">Owners connected now</div></article>
         <article class="summary-card"><div class="summary-top"><span>Privacy status</span><span class="summary-icon violet">◇</span></div><div class="summary-value small-value">Protected</div><div class="summary-note"><span class="status-dot"></span> No recording · Explicit consent</div></article>
+        <article class="summary-card"><div class="summary-top"><span>System health</span><span class="summary-icon blue">✓</span></div><div class="summary-value small-value">All systems</div><div class="summary-note"><span class="status-dot"></span> Operational</div></article>
       </div>
 
       <div class="workspace-grid">
@@ -60,7 +77,8 @@
         </aside>
       </div>
       <footer class="page-footer"><span>SMARTVIEW <span class="footer-dot">·</span> SECURE REMOTE SUPPORT</span><span>Permission required for every screen share</span></footer>
-    </section>
+      </div>
+      </section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>

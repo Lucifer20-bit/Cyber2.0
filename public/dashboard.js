@@ -50,6 +50,9 @@ async function initialize() {
     }
     authView.classList.add("hidden");
     appView.classList.remove("hidden");
+    document.body.classList.add("app-mode");
+    applyReferenceLayout();
+    window.addEventListener("resize", () => { if (!appView.classList.contains("hidden")) applyReferenceLayout(); });
     $("#logout").classList.remove("hidden");
     await refreshSessions();
     setInterval(() => refreshSessions().catch(() => {}), 2500);
@@ -84,6 +87,7 @@ $("#logout").addEventListener("click", async () => {
   try { await api("/api/auth/logout", { method: "POST" }); } catch { /* Continue to sign-in. */ }
   for (const id of monitorPeers.keys()) closeMonitor(id, false);
   appView.classList.add("hidden");
+  document.body.classList.remove("app-mode");
   $("#logout").classList.add("hidden");
   authView.classList.remove("hidden");
   setAuthMode(true);
@@ -278,6 +282,30 @@ function closeMonitor(id, clearVideo) {
     $("#viewer-badge").classList.remove("is-live");
     $("#viewer-badge").innerHTML = "<i></i> WAITING";
   }
+}
+
+function applyReferenceLayout() {
+  document.body.classList.add("app-mode");
+  const shell = document.querySelector(".shell");
+  const topbar = document.querySelector(".topbar");
+  if (shell) { shell.style.width = "100%"; shell.style.maxWidth = "none"; shell.style.padding = "0"; }
+  if (topbar) topbar.style.display = "none";
+  appView.style.height = "100vh";
+  appView.style.display = "grid";
+  appView.style.gridTemplateColumns = innerWidth <= 480 ? "1fr" : ((innerWidth <= 760 ? 210 : 250) + "px minmax(0, 1fr)");
+  appView.style.gridTemplateRows = "1fr";
+  const sidebar = appView.querySelector(".sidebar");
+  if (sidebar) {
+    sidebar.style.display = innerWidth <= 480 ? "none" : "flex";
+    sidebar.style.width = innerWidth <= 760 ? "210px" : "250px";
+    sidebar.style.height = "100vh";
+  }
+  const main = appView.querySelector(".app-main");
+  if (main) { main.style.gridColumn = "2"; main.style.height = "100vh"; main.style.minWidth = "0"; main.style.overflow = "hidden"; }
+  const summary = appView.querySelector(".summary-grid");
+  if (summary) summary.style.gridTemplateColumns = innerWidth <= 760 ? "repeat(2, 1fr)" : "repeat(4, 1fr)";
+  const workspace = appView.querySelector(".workspace-grid");
+  if (workspace) workspace.style.gridTemplateColumns = innerWidth <= 760 ? "minmax(0, 1fr) 250px" : "minmax(0, 1fr) 310px";
 }
 
 initialize();
