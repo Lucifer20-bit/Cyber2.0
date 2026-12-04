@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101d">
+  <meta name="referrer" content="no-referrer">
+  <title>Review screen sharing — SmartView</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/join.js" defer></script>
+</head>
+<body>
+  <div class="join-shell">
+    <header class="join-topbar"><a class="brand" href="/" aria-label="SmartView"><span class="brand-mark">S</span><span>Smart<span class="brand-light">View</span></span></a><span class="secure-pill"><i></i> PRIVATE INVITE</span></header>
+    <main class="join-main">
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOU ARE IN CONTROL</p>
+      <h1>Review before you <span>share.</span></h1>
+      <p class="lead">A support operator invited you to share your screen with their SmartView security dashboard. Nothing is shared until you choose a screen and approve the browser prompt.</p>
+      <section class="consent-card" aria-labelledby="share-title">
+        <h2 id="share-title">Exactly what will be shared</h2>
+        <ul class="share-list">
+          <li>The screen, window, or browser tab you select in your device's screen-sharing prompt.</li>
+          <li>Live video is sent directly to the support dashboard while this session is active.</li>
+          <li>The operator can view the shared display in real time. They cannot control your device.</li>
+          <li>Connection setup uses Google's public STUN service; network routing details, including IP addresses, may be visible to that service and the other participant.</li>
+        </ul>
+        <div class="not-shared"><strong>Not shared:</strong> your camera, microphone/audio, files, passwords, or other screens. SmartView does not record or store the video.</div>
+        <label class="consent-check"><input id="consent" type="checkbox"><span>I understand what will be shared and want to continue. I can stop sharing at any time using the browser's sharing controls or the button below.</span></label>
+        <div class="join-actions"><button id="start-share" class="button primary" type="button" disabled>Choose screen &amp; share <span>→</span></button><button id="end-share" class="button secondary hidden" type="button">End session</button></div>
+        <p id="join-status" class="join-status" role="status" aria-live="polite">Review the details above, then check the consent box to continue.</p>
+        <video id="local-preview" class="join-preview" autoplay muted playsinline></video>
+      </section>
+      <div class="join-footer">SmartView will never start sharing without your explicit action and browser approval.</div>
+    </main>
+  </div>
+</body>
+</html>

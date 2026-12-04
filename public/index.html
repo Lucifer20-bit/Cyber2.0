@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101d">
+  <title>SmartView — Security operations</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SmartView home"><span class="brand-mark">S</span><span>Smart<span class="brand-light">View</span></span></a>
+      <div class="topbar-right"><span class="secure-pill"><i></i> Secure workspace</span><button id="logout" class="text-button hidden" type="button">Sign out</button></div>
+    </header>
+
+    <section id="auth-view" class="auth-layout hidden" aria-labelledby="auth-title">
+      <div class="auth-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PRIVATE BY DESIGN</p>
+        <h1 id="auth-title">See what matters.<br><span>Only with permission.</span></h1>
+        <p class="lead">Secure, consent-first remote support for the moments that need a closer look.</p>
+        <div class="trust-points"><p><span class="check-icon">✓</span> Screen sharing starts only when the device owner approves it.</p><p><span class="check-icon">✓</span> Sessions are time-limited and can be ended at any time.</p><p><span class="check-icon">✓</span> Video is relayed peer-to-peer; SmartView does not record it.</p></div>
+      </div>
+      <form id="auth-form" class="auth-card">
+        <div class="card-orb">✳</div>
+        <p class="eyebrow" id="auth-mode">DASHBOARD ACCESS</p>
+        <h2 id="auth-heading">Welcome back</h2>
+        <p class="muted" id="auth-description">Sign in to manage secure support sessions.</p>
+        <label for="password" id="password-label">Dashboard password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="14" maxlength="128" required placeholder="At least 14 characters">
+        <p id="auth-error" class="form-error" role="alert"></p>
+        <button id="auth-submit" class="button primary full" type="submit">Sign in <span>→</span></button>
+        <p class="auth-footnote"><span class="tiny-lock">▣</span> Encrypted connection · Local dashboard account</p>
+      </form>
+    </section>
+
+    <section id="app-view" class="hidden" aria-label="Security dashboard">
+      <div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span> SECURITY OPERATIONS</p><h1>Good day. <span class="heading-muted">Your workspace is ready.</span></h1></div><div class="live-indicator"><i></i> SYSTEM OPERATIONAL</div></div>
+      <div class="summary-grid">
+        <article class="summary-card"><div class="summary-top"><span>Active sessions</span><span class="summary-icon blue">◉</span></div><div class="summary-value" id="active-count">0</div><div class="summary-note"><span class="accent-text">Live</span> consent-based connections</div></article>
+        <article class="summary-card"><div class="summary-top"><span>Devices online</span><span class="summary-icon green">⌁</span></div><div class="summary-value" id="device-count">0</div><div class="summary-note">Owners connected now</div></article>
+        <article class="summary-card"><div class="summary-top"><span>Privacy status</span><span class="summary-icon violet">◇</span></div><div class="summary-value small-value">Protected</div><div class="summary-note"><span class="status-dot"></span> No recording · Explicit consent</div></article>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="panel sessions-panel">
+          <div class="panel-heading"><div><p class="eyebrow">SESSION MANAGEMENT</p><h2>Support sessions</h2></div><button id="create-session" class="button primary" type="button"><span class="plus">＋</span> New session</button></div>
+          <p class="panel-intro">Create a one-time link and share it with the device owner. Sharing will not begin until they review the details and approve it.</p>
+          <div id="new-link" class="link-result hidden" aria-live="polite"><div class="link-result-icon">↗</div><div class="link-result-copy"><strong>Private invite link created</strong><span id="link-value"></span><small>Expires in 10 minutes if unused · Share only with the intended owner</small></div><button id="copy-link" class="button secondary" type="button">Copy link</button></div>
+          <div id="session-list" class="session-list"><div class="empty-state"><span class="empty-icon">◎</span><strong>No sessions yet</strong><span>Create a secure invite when you are ready to help a device owner.</span></div></div>
+        </section>
+        <aside class="panel viewer-panel">
+          <div class="panel-heading viewer-heading"><div><p class="eyebrow">LIVE MONITOR</p><h2>Screen preview</h2></div><span id="viewer-badge" class="viewer-badge"><i></i> WAITING</span></div>
+          <div id="video-placeholder" class="video-placeholder"><div class="preview-art"><span class="preview-ring ring-one"></span><span class="preview-ring ring-two"></span><span class="preview-symbol">▣</span></div><strong>Nothing being shared</strong><span>When an owner approves screen sharing, their display appears here.</span></div>
+          <video id="screen-video" class="screen-video hidden" autoplay playsinline></video>
+          <div id="viewer-meta" class="viewer-meta hidden"><span><i class="status-dot"></i><span id="viewer-device">Device owner</span></span><span id="viewer-duration">LIVE</span></div>
+          <div class="privacy-callout"><span class="privacy-shield">♢</span><p><strong>Privacy first</strong><br>Only the selected screen is visible. SmartView does not capture audio or save recordings.</p></div>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>SMARTVIEW <span class="footer-dot">·</span> SECURE REMOTE SUPPORT</span><span>Permission required for every screen share</span></footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
